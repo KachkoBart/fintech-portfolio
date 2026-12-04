@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace Delivery | Viktor Shvets</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="themes.css">
+<script src="case-demos.js" defer></script>
+</head>
+<body class="theme-marketplace-delivery">
+  <div class="frame">
+    <header class="top">
+      <a class="name" href="index.html" aria-label="Viktor Shvets, home">Viktor Shvets<span aria-hidden="true">.</span></a>
+      <nav class="sections" aria-label="Practice areas"><a href="fintech.html">Fintech &amp; Market Data</a><a href="applied-ml.html">Applied ML</a><a href="platforms.html" aria-current="location">Platforms &amp; Tooling</a></nav>
+    </header>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <main id="main-content"><nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="platforms.html">Platforms &amp; Tooling</a><span aria-hidden="true">/</span><span aria-current="page">Marketplace Delivery</span></nav>
+<header class="case-hero">
+  <div class="case-title">
+    <p class="case-kicker mono">Platforms &amp; Tooling</p>
+    <h1>Marketplace Delivery</h1>
+    <p class="case-lede">Delivery infrastructure for a team-built marketplace with a Spring Boot backend and React frontend.</p>
+    <p class="case-meta mono">Java 21 · Spring Boot · React · Docker · Kubernetes · Helm</p><div class="case-actions"><a href="#detail-1">Read the case ↓</a></div>
+  </div>
+  <figure class="case-art" aria-label="A container is built, signed, and promoted to a Helm deployment">
+<div class="release" data-release-gate>
+  <div class="art-heading"><span>Release promotion</span><span>Simulated pipeline</span></div>
+  <div class="release-meta">
+    <p><span class="art-kicker">Container image</span><strong>marketplace-api</strong><code>sha256:6da4…9b75</code></p>
+    <label class="release-signature"><input type="checkbox" id="release-signature"> Attach signature</label>
+  </div>
+  <div class="release-pipeline">
+    <div class="release-track">
+      <span class="release-token" aria-hidden="true">Image</span>
+      <input id="release-position" type="range" min="0" max="3" value="2" step="1" aria-label="Move container image through the release pipeline" aria-describedby="release-help" aria-valuetext="Verify, missing signature">
+    </div>
+    <ol class="release-stages">
+      <li>Build</li><li>Sign</li><li aria-current="step">Verify</li><li>Promote</li>
+    </ol>
+  </div>
+  <div class="release-evidence" data-pass="false">
+    <strong data-release-result>Gate blocked</strong><p data-release-detail aria-live="polite">The image has no signature for this digest.</p>
+  </div>
+  <p class="demo-hint" id="release-help">Drag the image or use the arrow keys. Attach the signature to pass Verify.</p>
+</div></figure>
+</header>
+<div class="case-body">
+  <article class="article"><div class="case-point"><strong>Promote a verified artifact</strong><p>My contribution centered on release workflows, signed images, and Helm rollout within the team&#x27;s larger Spring Boot and React marketplace.</p></div><section class="case-flow flow-gates" id="how-it-works">
+  <h2>How it works</h2><p class="flow-summary">The release candidate is identified by its digest throughout the promotion path.</p>
+  <ol><li><strong>Build</strong><p>CI produces a container image identified by a digest.</p></li><li><strong>Sign</strong><p>Attach a signature to that image identifier.</p></li><li><strong>Verify</strong><p>Check the artifact against the signing evidence before promotion.</p></li><li><strong>Deploy</strong><p>Pass the verified artifact to the Helm release workflow.</p></li></ol>
+</section><section id="detail-1"><h2>Team project</h2><p>The marketplace included a catalog, orders and supplier workflows. The team built the product flows and reviewed the release process together.</p></section><section id="detail-2"><h2>My contribution</h2><p>I worked on release workflows, image signing and promotion, and Helm operations. I also contributed checks around HTTPS and identity integration in the test environment.</p></section><section id="detail-3"><h2>What I checked</h2><p>Reviewed changes and test-environment checks covered packaging, signing and the promotion flow. The diagram centers on the release path I contributed to.</p></section>
+  <nav class="next-work" aria-label="Continue exploring"><a href="platforms.html">← Platforms &amp; Tooling</a><a href="processing-pipelines.html">Next: Processing Pipelines →</a></nav></article>
+  <nav class="case-contents" aria-label="On this page"><strong>On this page</strong><a href="#how-it-works">How it works</a><a href="#detail-1">Team project</a><a href="#detail-2">My contribution</a><a href="#detail-3">What I checked</a></nav>
+</div>
+</main>
+    <footer class="site-footer"><a href="index.html">Portfolio index</a></footer>
+  </div>
+</body>
+</html>

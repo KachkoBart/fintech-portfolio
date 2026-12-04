@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Book Replay | Viktor Shvets</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="themes.css">
+<script src="vendor/d3.min.js" defer></script>
+<script src="vendor/plot.umd.min.js" defer></script>
+<script src="replay.js" defer></script>
+</head>
+<body class="orderbook">
+  <div class="frame">
+    <header class="top">
+      <a class="name" href="index.html" aria-label="Viktor Shvets, home">Viktor Shvets<span aria-hidden="true">.</span></a>
+      <nav class="sections" aria-label="Practice areas"><a href="fintech.html" aria-current="location">Fintech &amp; Market Data</a><a href="applied-ml.html">Applied ML</a><a href="platforms.html">Platforms &amp; Tooling</a></nav>
+    </header>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <main id="main-content">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="fintech.html">Fintech &amp; Market Data</a><span aria-hidden="true">/</span><a href="market-data.html">Market Data &amp; Research</a><span aria-hidden="true">/</span><span aria-current="page">Order Book Replay</span></nav>
+<header class="case-hero">
+  <div class="case-title">
+    <p class="case-kicker mono">Market Data &amp; Research</p>
+    <h1>Order Book<br>Replay.</h1>
+    <p class="case-lede">I worked on a Java pipeline that records market depth and trades, keeps the collector separate from the analytical interface, and rebuilds a historical interval for replay.</p>
+    <p class="case-meta mono">Java 21 · Spring Boot · gRPC · Parquet</p>
+    <div class="case-actions"><a class="case-read" href="#capture">See the capture design <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <figure class="case-art replay" id="synthetic-replay">
+    <header><h2>Order book depth</h2><span>Synthetic data</span></header>
+    <div class="depth-legend" aria-label="Color legend">
+      <span><i class="mid-sample" aria-hidden="true"></i> Mid-price</span>
+      <span>Depth <i class="depth-ramp" aria-hidden="true"></i> 0–160 lots</span>
+    </div>
+    <div class="depth-chart">
+      <div id="depth-plot"></div>
+      <div id="depth-cursor" aria-hidden="true"></div>
+    </div>
+    <div class="replay-timeline">
+      <input type="range" id="replay-time" min="0" max="20" step="0.01" value="12.25" aria-label="Time in seconds">
+      <div class="replay-chapters" role="group" aria-label="Jump to an event">
+        <button type="button" data-seek="4" aria-pressed="false">Add</button>
+        <button type="button" data-seek="10" aria-pressed="true">Pull</button>
+        <button type="button" data-seek="15" aria-pressed="false">Rebuild</button>
+      </div>
+    </div>
+    <div class="replay-controls">
+      <button type="button" class="demo-play" id="play-replay" aria-pressed="false">Play replay</button>
+      <span class="mono" id="replay-clock">12.2 s</span>
+    </div>
+    <figcaption id="replay-event">Buy orders at 99.90 are withdrawn.</figcaption>
+  </figure>
+</header>
+<div class="case-body">
+<article class="article" aria-label="Order Book Replay details">
+  <section class="case-flow flow-rail" id="how-it-works">
+  <h2>How it works</h2><p class="flow-summary">Capture and replay work on opposite sides of the file boundary.</p>
+  <ol><li><strong>Ingest</strong><p>Read depth and trade messages over gRPC. Keep exchange time and local receipt time.</p></li><li><strong>Write</strong><p>Partition events while a writer owns the current file.</p></li><li><strong>Publish</strong><p>Close the Parquet writer and publish the completed partition.</p></li><li><strong>Replay</strong><p>Read completed partitions and reconstruct the requested market interval.</p></li></ol>
+</section>
+  <section id="capture"><h2>Engineering work</h2><p>The collector records exchange time and receipt time separately, then publishes a Parquet partition after its writer closes. Analysis reads completed partitions and reconstructs the same interval without restarting ingestion.</p></section>
+  <section id="timing"><h2>Why the timestamps and file boundary matter</h2><p>Exchange time places updates in the market session. Receipt time records when the collector saw them. Closing the writer before publishing a partition lets ingestion continue while the reader works with a complete file.</p></section>
+  <section id="verification"><h2>What I checked</h2><p>I checked collection and closed-file handling, then inspected browser replays of the analytical output, including order flow imbalance (OFI). The demo above shows displayed depth. At 10 seconds, resting bids at 99.90 disappear. At 15 seconds, bids start building at 99.95.</p></section>
+  <section id="of-depth"><h2>Displayed depth and order flow</h2><p>The heatmap shows standing quantities at each price. OFI measures changes at the best bid and ask. When buy orders disappear from the displayed book, compare the depth with the event stream before attributing the change to executed trades.</p></section>
+  <nav class="next-work" aria-label="Continue exploring"><a href="market-data.html">← Market Data &amp; Research</a><a href="market-events.html">Next: Market Event Intelligence →</a></nav>
+</article>
+<nav class="case-contents" aria-label="On this page"><strong>On this page</strong><a href="#how-it-works">How it works</a><a href="#capture">Engineering work</a><a href="#timing">Timestamps and files</a><a href="#verification">What I checked</a><a href="#of-depth">Displayed depth and order flow</a></nav>
+</div>
+</main>
+    <footer class="site-footer"><a href="index.html">Portfolio index</a></footer>
+  </div>
+</body>
+</html>

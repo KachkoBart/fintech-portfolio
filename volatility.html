@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volatility Forecasting | Viktor Shvets</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="themes.css">
+<script src="case-demos.js" defer></script>
+<script src="vendor/d3.min.js" defer></script>
+<script src="vendor/plot.umd.min.js" defer></script>
+<script src="theme-charts.js" defer></script>
+<script src="forecast-lab.js" defer></script>
+</head>
+<body class="theme-volatility">
+  <div class="frame">
+    <header class="top">
+      <a class="name" href="index.html" aria-label="Viktor Shvets, home">Viktor Shvets<span aria-hidden="true">.</span></a>
+      <nav class="sections" aria-label="Practice areas"><a href="fintech.html" aria-current="location">Fintech &amp; Market Data</a><a href="applied-ml.html">Applied ML</a><a href="platforms.html">Platforms &amp; Tooling</a></nav>
+    </header>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <main id="main-content"><nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="fintech.html">Fintech &amp; Market Data</a><span aria-hidden="true">/</span><a href="market-data.html">Market Data &amp; Research</a><span aria-hidden="true">/</span><span aria-current="page">Volatility Forecasting</span></nav>
+<header class="case-hero">
+  <div class="case-title">
+    <p class="case-kicker mono">Market Data &amp; Research</p>
+    <h1>Volatility Forecasting</h1>
+    <p class="case-lede">A Python forecasting pipeline feeds a Java screener. A formula baseline remains available when a model prediction is missing.</p>
+    <p class="case-meta mono">Python · PyTorch · Java · Spring Boot · Swing</p><div class="case-actions"><a href="#detail-1">Read the case ↓</a></div>
+  </div>
+  <figure class="case-art" aria-label="Observed range, model forecast, and formula over eight fictional sessions">
+<div class="forecast-plate">
+  <div class="art-heading"><span>Next-session range</span><span>Synthetic series · range units</span></div>
+  <div class="chart-key"><span><i></i> Observed</span><span><i></i> Python model</span><span><i></i> ATR baseline</span></div>
+  <div class="forecast-viewport" tabindex="0" role="group" aria-label="Inspect the ATR forecast chart" aria-describedby="atr-help">
+    <div class="theme-chart" data-chart="forecast"></div>
+    <div class="forecast-cursor" aria-hidden="true"></div>
+    <div class="forecast-window" aria-hidden="true"></div>
+  </div>
+  <p class="forecast-help" id="atr-help">Inspect a session or drag across the chart to compare an interval. Arrow keys move by one session. Shift + arrow extends the interval. Escape resets it.</p>
+  <div class="forecast-readout">
+    <div class="forecast-session"><strong data-current-session>Session 4</strong>
+      <dl><div><dt>Observed</dt><dd data-forecast-value="1">1.71</dd></div><div><dt>Model</dt><dd data-forecast-value="2">1.64</dd></div><div><dt>ATR</dt><dd data-forecast-value="3">1.35</dd></div></dl>
+    </div>
+    <div class="forecast-errors"><strong><abbr title="Mean absolute error">MAE</abbr> <small data-window-label>Sessions 1–8</small></strong>
+      <dl><div><dt>Model</dt><dd data-mae="2">0.10</dd></div><div><dt>ATR</dt><dd data-mae="3">0.15</dd></div></dl>
+    </div>
+  </div>
+  <output class="forecast-announcement visually-hidden" aria-live="polite"></output>
+</div></figure>
+</header>
+<div class="case-body">
+  <article class="article"><div class="case-point"><strong>Keep the baseline in the same feed</strong><p>The Java client can show the formula output if a fresh Python forecast is unavailable. Evaluation can compare both outputs against the same sessions.</p></div><section class="case-flow flow-lanes" id="how-it-works">
+  <h2>How it works</h2><p class="flow-summary">The formula and the model predict the same next session, so both can be checked against one observed range.</p>
+  <ul><li><strong>ATR baseline</strong><p>Compute the average true range from bars available at the forecast cutoff.</p></li><li><strong>Python forecast</strong><p>Produce a next-session range estimate from data available at the same cutoff.</p></li><li><strong>Evaluation</strong><p>Align both estimates with the next observed range. Compare absolute errors for the same dates.</p></li><li><strong>Java client</strong><p>Load the dated package and fall back to ATR when a fresh model estimate is unavailable.</p></li></ul>
+</section><section id="detail-1"><h2>Engineering work</h2><p>I worked on the Java and Python integration, including nightly data preparation, intraday windows, and a startup backfill. The workflow checks bar series before publishing a dated package. If there is no fresh model result, the client can still use the formula output.</p></section><section id="detail-2"><h2>Evaluation design</h2><p>Average true range (ATR) uses prior bars as a formula baseline for the next-session range estimate. Align the model prediction, ATR, and the next observed range on the same sessions. Preserve both predictions for each date in a time-ordered split.</p></section><section id="detail-3"><h2>What the example shows</h2><p>The fictional chart calculates mean absolute error as the average of the absolute prediction errors across a selected interval. Narrow the interval and check whether the ordering changes. Those numbers describe the demo series.</p></section>
+  <nav class="next-work" aria-label="Continue exploring"><a href="market-data.html">← Market Data &amp; Research</a><a href="orderbook.html">Next: Order Book Replay →</a></nav></article>
+  <nav class="case-contents" aria-label="On this page"><strong>On this page</strong><a href="#how-it-works">How it works</a><a href="#detail-1">Engineering work</a><a href="#detail-2">Evaluation design</a><a href="#detail-3">What the example shows</a></nav>
+</div>
+</main>
+    <footer class="site-footer"><a href="index.html">Portfolio index</a></footer>
+  </div>
+</body>
+</html>
